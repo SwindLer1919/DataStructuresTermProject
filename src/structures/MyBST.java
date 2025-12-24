@@ -24,7 +24,7 @@ public class MyBST<T extends Comparable<T>> {
         this.root = null;
     }
 
-    // Inserts a new item into the correct position in the tree
+    // Inserts a new item into the correct position in tree
     public void insert(T data) {
         root = insertRec(root, data);
     }
