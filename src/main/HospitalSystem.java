@@ -12,10 +12,35 @@ import java.util.Random;
 
 public class HospitalSystem {
 
-    // UNIQUE ID INTEGRATION:
-    // Using MY Student ID as a seed for Random number generation.
-    // This ensures that the "random" data is unique to MY project submission.
-    public static final long STUDENT_ID = 230316070L; // 'L' indicates Long type
+    // --- 1. STUDENT ID'S AND SEED CONFIGURATION ---
+
+    public static final long STUDENT_ID_1 = 230316009L; // Berkay's ID
+    public static final long STUDENT_ID_2 = 230316070L; // Emir's ID
+
+    // The required variable: Holds the sum of both student numbers.
+    public static final long STUDENT_ID = STUDENT_ID_1 + STUDENT_ID_2;
+
+    // Random object (Encapsulated, managed only by this class)
+    private static Random random;
+
+    // Static Block: Configures the "Seed" with your combined ID as soon as the program starts
+    static {
+        System.out.println("Project Seed Configured (STUDENT_ID): " + STUDENT_ID);
+        random = new Random(STUDENT_ID);
+    }
+
+    /**
+     * Helper Method:
+     * Generates a random integer within the specified range (min and max included).
+     * Example: nextInt(1, 10) -> returns a number between 1 and 10.
+     */
+    public static int nextInt(int min, int max) {
+        if (min > max) {
+            throw new IllegalArgumentException("min cannot be greater than max");
+        }
+        return random.nextInt((max - min) + 1) + min;
+    }
+    // ---------------------------------------------------------
 
     // MANAGERS
     public RegistrationManager registrationManager;
@@ -23,7 +48,7 @@ public class HospitalSystem {
     public AppointmentManager appointmentManager;
     public UndoManager undoManager;
 
-    // MASTER DATA (Made public static to be accessible by DashboardController for Directory View)
+    // MASTER DATA
     public static ArrayList<Doctor> activeDoctors = new ArrayList<>();
 
     // Data pool for random generation
@@ -47,10 +72,9 @@ public class HospitalSystem {
     }
 
     private void initializeSystem() {
-        System.out.println("Initializing Hospital System with Student ID: " + STUDENT_ID);
+        System.out.println("Initializing Hospital System...");
 
-        // 1. Initialize Doctors with different departments
-        // Clearing list to prevent duplicates if system restarts
+        // 1. Initialize Doctors
         activeDoctors.clear();
         activeDoctors.add(new Doctor("D101", "Ali Veli", "Cardiology"));
         activeDoctors.add(new Doctor("D102", "Ayse Yilmaz", "Neurology"));
@@ -59,32 +83,32 @@ public class HospitalSystem {
         activeDoctors.add(new Doctor("D105", "Can Demir", "General Surgery"));
         activeDoctors.add(new Doctor("D106", "Elif Sahin", "ENT"));
 
-        // 2. Generate Random Patients using Student ID as Seed
-        Random random = new Random(STUDENT_ID);
-
-        // Generating initial patients for the simulation
+        // 2. Generate Random Patients using SHARED SEED (via nextInt method)
         for (int i = 0; i < 15; i++) {
             String id = "P" + (1000 + i);
-            String name = NAMES[random.nextInt(NAMES.length)];
-            String surname = SURNAMES[random.nextInt(SURNAMES.length)];
-            int age = 18 + random.nextInt(70);
+
+            // Random selections are now made using the nextInt method above
+            String name = NAMES[nextInt(0, NAMES.length - 1)];
+            String surname = SURNAMES[nextInt(0, SURNAMES.length - 1)];
+            int age = nextInt(18, 88); // Age between 18 and 88
 
             Patient p = new Patient(id, name, surname, age);
 
             // Set severity (1-10)
-            int severity = 1 + random.nextInt(10);
+            int severity = nextInt(1, 10);
             p.setSeverityLevel(severity);
 
-            // Register patient to the central system
+            // Register patient
             registrationManager.registerPatient(p);
 
-            // Triage Logic: Determine where the patient goes
+            // Triage Logic
             if (severity > 7) {
                 // Critical patients go to Emergency Room
                 erManager.addPatient(p);
             } else {
-                // Standard patients go to a Doctor's Queue
-                Doctor selectedDoctor = activeDoctors.get(random.nextInt(activeDoctors.size()));
+                // Random doctor selection for standard patients
+                int randomDoctorIndex = nextInt(0, activeDoctors.size() - 1);
+                Doctor selectedDoctor = activeDoctors.get(randomDoctorIndex);
                 appointmentManager.bookAppointment(selectedDoctor, p);
             }
         }

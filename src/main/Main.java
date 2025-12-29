@@ -23,9 +23,9 @@ public class Main extends Application {
             Parent root = loader.load();
 
             // 3. Setup the Stage (Window)
-            primaryStage.setTitle("Hospital Management System - 230316070");
+            primaryStage.setTitle("Hospital Management System");
             primaryStage.setScene(new Scene(root));
-            primaryStage.setResizable(false); // Pencere boyutu sabit kalsın (tasarım bozulmasın diye)
+            primaryStage.setResizable(false); // Keep window size fixed to maintain design integrity
 
             // 4. Show the Window
             primaryStage.show();

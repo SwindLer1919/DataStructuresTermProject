@@ -16,7 +16,7 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #333;" BorderPane.alignment="CENTER">
             <children>
-                <Label text="Hospital Management System (230316070)" textFill="WHITE">
+                <Label text="Hospital Management System " textFill="WHITE">
                     <font>
                         <Font name="System Bold" size="20.0" />
                     </font>
