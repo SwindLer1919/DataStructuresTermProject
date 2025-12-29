@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?> <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.DashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #333;" BorderPane.alignment="CENTER">
+            <children>
+                <Label text="Hospital Management System (230316070)" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#handleUndo" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="UNDO LAST ACTION">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Button>
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+            <tabs>
+                <Tab text="Patient Registration &amp; ER">
+                    <content>
+                        <BorderPane>
+                            <left>
+                                <VBox spacing="15.0" style="-fx-background-color: #f4f4f4;" BorderPane.alignment="CENTER">
+                                    <padding>
+                                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                    </padding>
+                                    <children>
+                                        <Label text="New Patient Entry">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="nameField" promptText="Name" />
+                                        <TextField fx:id="surnameField" promptText="Surname" />
+
+                                        <ComboBox fx:id="departmentBox" maxWidth="1.7976931348623157E308" promptText="Select Department" />
+
+                                        <TextField fx:id="severityField" promptText="Severity (1-10)" />
+                                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRegister" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Register Patient" />
+
+                                        <Label text="Emergency Room">
+                                            <font>
+                                                <Font name="System Bold" size="14.0" />
+                                            </font>
+                                            <VBox.margin>
+                                                <Insets top="20.0" />
+                                            </VBox.margin>
+                                        </Label>
+                                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleTreatER" style="-fx-background-color: #F44336; -fx-text-fill: white;" text="Treat Critical Patient" />
+                                    </children>
+                                </VBox>
+                            </left>
+                            <center>
+                                <TextArea fx:id="logArea" editable="false" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                                    <padding>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                    </padding>
+                                </TextArea>
+                            </center>
+                        </BorderPane>
+                    </content>
+                </Tab>
+
+                <Tab text="Hospital Directory &amp; Queues">
+                    <content>
+                        <VBox spacing="10.0">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#refreshDirectory" text="Refresh Status" />
+                                        <Label text="Shows Departments, Doctors, and Current Waiting Lines" textFill="#666666" />
+                                    </children>
+                                </HBox>
+                                <TextArea fx:id="directoryArea" editable="false" prefHeight="2000.0" style="-fx-font-family: 'Courier New';" text="Click Refresh to see the Hospital Structure..." />
+                            </children>
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Search &amp; Records">
+                    <content>
+                        <VBox spacing="15.0">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label text="Search Patient Records">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <TextField fx:id="searchField" promptText="Enter Patient ID (e.g., P1000) or Name" HBox.hgrow="ALWAYS" />
+                                        <Button mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+                                    </children>
+                                </HBox>
+                                <TextArea fx:id="searchResultArea" editable="false" prefHeight="2000.0" promptText="Patient details will appear here..." />
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
