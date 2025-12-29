@@ -1,49 +1,59 @@
 package models;
 
-import structures.MyLinkedList;
+import structures.MyLinkedList; // Kendi yazdığın Linked List sınıfını buraya import et
+// import java.util.LinkedList; // Eğer Java'nın hazır listesini kullanıyorsan bunu aç
 
-// Represents a patient in the hospital.
-// Implements Comparable so I can use it in the PriorityQueue (ER Triage).
 public class Patient implements Comparable<Patient> {
     private String id;
     private String name;
     private String surname;
     private int age;
-    private int severityLevel; // 1 to 10 (10 is most critical)
-    private MyLinkedList<Visit> medicalHistory; // REQUIRED: Using my custom LinkedList
+    private int severityLevel; // Between 1-10 (For emergency)
+
+    // --- NEW: Linked List for Medical History ---
+    private MyLinkedList<Visit> visitHistory;
 
     public Patient(String id, String name, String surname, int age) {
         this.id = id;
         this.name = name;
         this.surname = surname;
         this.age = age;
-        this.severityLevel = 0; // Default: Not an emergency
-        this.medicalHistory = new MyLinkedList<>();
+        this.severityLevel = 1; // Default
+
+        // --- Initialize the Linked List ---
+        this.visitHistory = new MyLinkedList<>();
     }
 
-    public void addVisit(Visit visit) {
-        medicalHistory.add(visit);
-    }
-
-    // Logic for PriorityQueue:
-    // Usually MinHeap puts the smallest number first.
-    // But I want the HIGHEST severity (e.g., 10) to come out first.
-    // So I reversed the comparison here.
-    @Override
-    public int compareTo(Patient other) {
-        return Integer.compare(other.severityLevel, this.severityLevel);
-    }
-
-    // Getters and Setters
+    // --- GETTER SETTER ---
     public String getId() { return id; }
     public String getName() { return name; }
     public String getSurname() { return surname; }
+    public int getAge() { return age; }
+
     public int getSeverityLevel() { return severityLevel; }
     public void setSeverityLevel(int level) { this.severityLevel = level; }
-    public MyLinkedList<Visit> getMedicalHistory() { return medicalHistory; }
+
+    // --- NEW: History Methods ---
+
+    // This is the method DashboardController is looking for
+    public MyLinkedList<Visit> getVisitHistory() {
+        return visitHistory;
+    }
+
+    // Helper to add a new visit record
+    public void addVisit(Visit visit) {
+        this.visitHistory.add(visit);
+    }
 
     @Override
     public String toString() {
-        return id + " - " + name + " " + surname + " (Urgency: " + severityLevel + ")";
+        return name + " " + surname + " (ID: " + id + ")";
+    }
+
+    // PriorityQueue Comparator (Based on Severity)
+    @Override
+    public int compareTo(Patient other) {
+        // We use reverse ordering so that the larger value (more urgent) comes first
+        return Integer.compare(other.severityLevel, this.severityLevel);
     }
 }

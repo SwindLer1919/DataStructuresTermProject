@@ -1,45 +1,43 @@
 package models;
 
-import structures.MyQueue;
+import java.util.LinkedList;
+import java.util.Queue;
 
-// Represents a doctor.
-// Each doctor has their own waiting line (Queue).
 public class Doctor {
     private String id;
     private String name;
     private String department;
-    private MyQueue<Patient> waitingLine; // REQUIRED: Using my custom Queue
+
+    // Queue for patients waiting for this doctor
+    private Queue<Patient> appointmentQueue;
 
     public Doctor(String id, String name, String department) {
         this.id = id;
         this.name = name;
         this.department = department;
-        this.waitingLine = new MyQueue<>();
+        this.appointmentQueue = new LinkedList<>();
     }
 
-    // Add a patient to this doctor's line
-    public void addPatientToQueue(Patient p) {
-        waitingLine.enqueue(p);
+    // --- GETTERS REQUIRED BY DASHBOARD CONTROLLER ---
+
+    public String getId() {
+        return id;
     }
 
-    // Call the next patient
-    public Patient callNextPatient() {
-        if (!waitingLine.isEmpty()) {
-            return waitingLine.dequeue();
-        }
-        return null;
+    public String getName() {
+        return name;
     }
 
-    public MyQueue<Patient> getWaitingLine() {
-        return waitingLine;
+    public String getDepartment() {
+        return department;
     }
 
-    public String getName() { return name; }
-    public String getId() { return id; }
-    public String getDepartment() { return department; }
+    public Queue<Patient> getAppointmentQueue() {
+        return appointmentQueue;
+    }
 
     @Override
     public String toString() {
-        return "Dr. " + name + " (" + department + ")";
+        return name + " (" + department + ")";
     }
 }
