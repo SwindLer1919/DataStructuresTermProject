@@ -27,7 +27,7 @@ Efficiency was the main priority. The following custom data structures were impl
 ## 🛠️ How to Run
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/USERNAME/REPO-NAME.git](https://github.com/USERNAME/REPO-NAME.git)
+    [git clone [https://github.com/USERNAME/REPO-NAME.git](https://github.com/USERNAME/REPO-NAME.git)](https://github.com/SwindLer1919/DataStructuresTermProject.git)
     ```
 2.  **Open in IntelliJ IDEA.**
 3.  **Setup JavaFX:** Ensure JavaFX library is added to the project structure / VM Options if necessary.
