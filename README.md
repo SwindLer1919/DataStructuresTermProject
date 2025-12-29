@@ -1,7 +1,6 @@
 # Hospital Management System 🏥
 
-**Course:** Data Structures Term Project  
-**Student ID:** 230316070  
+**Course:** Data Structures Term Project    
 **Language:** Java (JavaFX for GUI)
 
 ## 📖 Project Description
@@ -24,9 +23,6 @@ Efficiency was the main priority. The following custom data structures were impl
 3.  **Visual Directory:** Real-time display of all departments, doctors, and their current waiting line lengths.
 4.  **Search & History:** Instantly find patient records and view their full visit history list.
 5.  **Undo Mechanism:** Mistaken entries can be reverted with a single click.
-
-## 📷 Screenshots
-*(Buraya ekran görüntülerini eklersen süper olur - Opsiyonel)*
 
 ## 🛠️ How to Run
 1.  **Clone the repository:**
