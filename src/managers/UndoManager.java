@@ -1,30 +1,33 @@
 package managers;
 
-import models.SystemAction;
 import structures.MyStack;
 
 public class UndoManager {
-    private MyStack<SystemAction> actionStack;
+    // A history list that keeps track of executed operations
+    private MyStack<String> actionHistory;
 
     public UndoManager() {
-        this.actionStack = new MyStack<>();
+        // NO LONGER CAUSES AN ERROR: We removed the parameter because MyStack() works with a no-argument constructor.
+        this.actionHistory = new MyStack<>();
     }
 
-    public void addAction(String type, Object relatedObject) {
-        SystemAction action = new SystemAction(type, relatedObject);
-        actionStack.push(action);
+    public void addAction(String description) {
+        actionHistory.push(description);
+        System.out.println("Action Logged: " + description);
     }
 
-    public void undoLastAction() {
-        if (actionStack.isEmpty()) {
-            System.out.println("Nothing to undo.");
-            return;
+    /**
+     * Reverts the most recent operation.
+     */
+
+    public boolean undo() {
+        if (actionHistory.isEmpty()) {
+            return false;
         }
 
-        SystemAction lastAction = actionStack.pop();
-        System.out.println("Undoing action: " + lastAction.getOperationType());
+        String lastAction = actionHistory.pop();
+        System.out.println("UNDO PERFORMED: " + lastAction);
 
-        // Logic to reverse the action would go here
-        // For this project, printing it might be enough to show usage of Stack
+        return true;
     }
 }

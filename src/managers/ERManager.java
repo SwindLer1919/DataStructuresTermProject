@@ -4,31 +4,37 @@ import models.Patient;
 import structures.MyPriorityQueue;
 
 public class ERManager {
-    private MyPriorityQueue<Patient> triageQueue;
+
+    private MyPriorityQueue<Patient> erQueue;
 
     public ERManager() {
-        // Initializes the Priority Queue (MinHeap logic but customized for Severity)
-        this.triageQueue = new MyPriorityQueue<>();
+        // Initialize with a default capacity
+        this.erQueue = new MyPriorityQueue<>(100);
     }
 
-    // Adds a patient to the ER queue based on severity
     public void addPatient(Patient p) {
-        triageQueue.add(p);
+        erQueue.add(p);
         System.out.println("ER: Patient " + p.getName() + " added with severity " + p.getSeverityLevel());
     }
 
-    // Treats the most critical patient
     public Patient treatNextPatient() {
-        if (triageQueue.isEmpty()) {
-            System.out.println("ER is empty. No patients to treat.");
-            return null;
+        if (!erQueue.isEmpty()) {
+            return erQueue.poll();
         }
-        Patient p = triageQueue.poll();
-        System.out.println("ER: Treating critical patient: " + p.getName());
-        return p;
+        return null;
     }
 
+    // --- METHODS REQUIRED BY DASHBOARD CONTROLLER ---
+
     public boolean isEmpty() {
-        return triageQueue.isEmpty();
+        return erQueue.isEmpty();
+    }
+
+    /**
+     * View the next patient without removing them.
+     * Required for the Dashboard status display.
+     */
+    public Patient peekNextPatient() {
+        return erQueue.peek();
     }
 }

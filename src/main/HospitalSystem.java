@@ -17,17 +17,25 @@ public class HospitalSystem {
     // This ensures that the "random" data is unique to MY project submission.
     public static final long STUDENT_ID = 230316070L; // 'L' indicates Long type
 
+    // MANAGERS
     public RegistrationManager registrationManager;
     public ERManager erManager;
     public AppointmentManager appointmentManager;
     public UndoManager undoManager;
 
+    // MASTER DATA (Made public static to be accessible by DashboardController for Directory View)
+    public static ArrayList<Doctor> activeDoctors = new ArrayList<>();
+
     // Data pool for random generation
     private final String[] NAMES = {
-            "Ahmet", "Mehmet", "Ayse", "Fatma", "Mustafa", "Zeynep", "Emre", "Selin"};
+            "Ahmet", "Mehmet", "Ayse", "Fatma", "Mustafa", "Zeynep", "Emre", "Selin",
+            "Burak", "Elif", "Can", "Gamze", "Murat", "Esra", "Hakan", "Deniz"
+    };
 
     private final String[] SURNAMES = {
-            "Yilmaz", "Kaya", "Demir", "Sahin", "Celik", "Yildiz", "Arslan", "Ozturk"};
+            "Yilmaz", "Kaya", "Demir", "Sahin", "Celik", "Yildiz", "Arslan", "Ozturk",
+            "Aydin", "Ozkan", "Koc", "Dogan", "Korkmaz", "Cetin", "Simsek"
+    };
 
     public HospitalSystem() {
         this.registrationManager = new RegistrationManager();
@@ -42,13 +50,14 @@ public class HospitalSystem {
         System.out.println("Initializing Hospital System with Student ID: " + STUDENT_ID);
 
         // 1. Initialize Doctors with different departments
-        ArrayList<Doctor> activeDoctors = new ArrayList<>();
-        activeDoctors.add(new Doctor("D101", "Dr. Ali Veli", "Cardiology"));
-        activeDoctors.add(new Doctor("D102", "Dr. Ayse Yilmaz", "Neurology"));
-        activeDoctors.add(new Doctor("D103", "Dr. Mehmet Oz", "Orthopedics"));
-        activeDoctors.add(new Doctor("D104", "Dr. Zeynep Kaya", "Pediatrics"));
-        activeDoctors.add(new Doctor("D105", "Dr. Can Demir", "General Surgery"));
-        activeDoctors.add(new Doctor("D106", "Dr. Elif Sahin", "ENT"));
+        // Clearing list to prevent duplicates if system restarts
+        activeDoctors.clear();
+        activeDoctors.add(new Doctor("D101", "Ali Veli", "Cardiology"));
+        activeDoctors.add(new Doctor("D102", "Ayse Yilmaz", "Neurology"));
+        activeDoctors.add(new Doctor("D103", "Mehmet Oz", "Orthopedics"));
+        activeDoctors.add(new Doctor("D104", "Zeynep Kaya", "Pediatrics"));
+        activeDoctors.add(new Doctor("D105", "Can Demir", "General Surgery"));
+        activeDoctors.add(new Doctor("D106", "Elif Sahin", "ENT"));
 
         // 2. Generate Random Patients using Student ID as Seed
         Random random = new Random(STUDENT_ID);

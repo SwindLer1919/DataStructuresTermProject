@@ -2,22 +2,32 @@ package managers;
 
 import models.Doctor;
 import models.Patient;
-import structures.MyLinkedList;
+import main.HospitalSystem;
+import java.util.List;
 
 public class AppointmentManager {
-    // Just a helper logic to manage queues
 
     public void bookAppointment(Doctor doctor, Patient patient) {
-        if (doctor != null && patient != null) {
-            doctor.addPatientToQueue(patient);
-            System.out.println("Appointment: " + patient.getName() + " added to Dr. " + doctor.getName() + "'s line.");
+        if (doctor != null) {
+            doctor.getAppointmentQueue().add(patient);
+            System.out.println("Appointment: " + patient.getName() + " added to " + doctor.getName() + "'s line.");
+        } else {
+            System.err.println("Error: Doctor cannot be null.");
         }
     }
 
-    public Patient callNext(Doctor doctor) {
-        if (doctor != null) {
-            return doctor.callNextPatient();
+    public void cancelAppointment(Doctor doctor, Patient patient) {
+        if (doctor != null && !doctor.getAppointmentQueue().isEmpty()) {
+            doctor.getAppointmentQueue().remove(patient);
+            System.out.println("Appointment Canceled: " + patient.getName() + " removed from " + doctor.getName() + "'s line.");
         }
-        return null;
+    }
+
+    /**
+     * Retrieves the list of all active doctors.
+     * Required for the Dashboard Directory tab.
+     */
+    public List<Doctor> getAllDoctors() {
+        return HospitalSystem.activeDoctors;
     }
 }
