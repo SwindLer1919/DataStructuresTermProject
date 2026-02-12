@@ -1,6 +1,5 @@
 # Hospital Management System 🏥
 
-**Course:** Data Structures Term Project    
 **Language:** Java (JavaFX for GUI)
 
 ## 📖 Project Description
